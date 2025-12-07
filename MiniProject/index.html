@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Expense Tracker — Dark Mode</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+      <div class="header">
+        <div>
+          <h1>Expense Tracker</h1>
+          <div class="muted">Track income & expenses — dark mode ready</div>
+          <div class="balance" id="balance">₹0.00</div>
+        </div>
+        <div style="text-align:right">
+          <div class="muted">Total</div>
+          <div class="total" id="total">₹0.00</div>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="top-controls">
+          <div class="theme-toggle" title="Toggle theme">
+            <span class="muted">Theme</span>
+            <button id="toggleTheme">💡</button>
+          </div>
+        </div>
+        <div class="muted">Data saved to localStorage</div>
+      </div>
+
+      <div class="form-area">
+        <select id="type">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+        <input id="title" placeholder="Title (e.g., Groceries)" />
+        <input id="amount" placeholder="Amount" type="number" step="0.01" />
+        <select id="category">
+          <option value="food">Food</option>
+          <option value="transport">Transport</option>
+          <option value="bills">Bills</option>
+          <option value="entertainment">Entertainment</option>
+          <option value="salary">Salary</option>
+          <option value="other">Other</option>
+        </select>
+        <button class="btn" id="addBtn">Add</button>
+        <button class="btn secondary" id="clearBtn">Clear All</button>
+      </div>
+
+      <ul id="txnList" aria-live="polite"></ul>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 style="margin:0;font-size:16px">Summary</h2>
+        <div class="muted">Overview</div>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="summary-item">
+          <h3 style="margin:0;font-size:13px;color:var(--muted)">Total Income</h3>
+          <p id="income" style="margin:0;font-weight:700">₹0.00</p>
+        </div>
+        <div class="summary-item">
+          <h3 style="margin:0;font-size:13px;color:var(--muted)">Total Expense</h3>
+          <p id="expense" style="margin:0;font-weight:700">₹0.00</p>
+        </div>
+        <div class="summary-item">
+          <h3 style="margin:0;font-size:13px;color:var(--muted)">Net</h3>
+          <p id="net" style="margin:0;font-weight:700">₹0.00</p>
+        </div>
+      </div>
+
+      <div style="margin-top:18px">
+        <h3 class="muted" style="margin-bottom:6px">Expenses by Category</h3>
+        <canvas id="categoryChart" width="360" height="220"></canvas>
+      </div>
+
+      <div style="margin-top:14px;color:var(--muted)">Tip: use the Theme button to switch to light mode.</div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
